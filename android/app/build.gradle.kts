@@ -14,6 +14,15 @@ android {
         versionCode = 1
         versionName = "1.0.0"
     }
+    // Explicitly align Java and Kotlin bytecode targets; the Android plugin's
+    // default Java target is 1.8.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
     buildFeatures { compose = true }
 }
 
