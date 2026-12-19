@@ -1,0 +1,20 @@
+name: Build Windows desktop
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build onedir app
+        shell: cmd
+        run: desktop\build.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Riwaq-Windows-onedir
+          path: desktop/dist/Riwaq/**
